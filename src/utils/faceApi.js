@@ -4,25 +4,42 @@ let modelsLoaded = false
 
 /**
  * Load face-api.js models (required before detection)
- * Models are loaded from the public/models directory
+ * Tries to load from local /models first, falls back to GitHub CDN
  */
 export async function loadModels() {
   if (modelsLoaded) return
 
+  // Try loading from local /models directory first
+  const LOCAL_MODEL_URL = '/models'
+  const CDN_MODEL_URL = 'https://raw.githubusercontent.com/justadudewhohacks/face-api.js/master/weights'
+
   try {
-    const MODEL_URL = '/models'
-    
+    // Attempt to load from local models first
     await Promise.all([
-      faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-      faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
-      faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
+      faceapi.nets.tinyFaceDetector.loadFromUri(LOCAL_MODEL_URL),
+      faceapi.nets.faceLandmark68Net.loadFromUri(LOCAL_MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(LOCAL_MODEL_URL),
     ])
     
     modelsLoaded = true
-    console.log('Face-api.js models loaded successfully')
-  } catch (error) {
-    console.error('Error loading face-api.js models:', error)
-    throw error
+    console.log('Face-api.js models loaded successfully from local:', LOCAL_MODEL_URL)
+  } catch (localError) {
+    // If local loading fails, try loading from GitHub CDN
+    console.log('Local models not available, falling back to GitHub CDN...')
+    
+    try {
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(CDN_MODEL_URL),
+        faceapi.nets.faceLandmark68Net.loadFromUri(CDN_MODEL_URL),
+        faceapi.nets.faceRecognitionNet.loadFromUri(CDN_MODEL_URL),
+      ])
+      
+      modelsLoaded = true
+      console.log('Face-api.js models loaded successfully from CDN:', CDN_MODEL_URL)
+    } catch (cdnError) {
+      console.error('Error loading face-api.js models from both local and CDN:', cdnError)
+      throw new Error('Failed to load face-api.js models. Please ensure models are available locally or check your internet connection.')
+    }
   }
 }
 
