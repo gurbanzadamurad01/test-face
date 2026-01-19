@@ -1,0 +1,316 @@
+  /* Font Imports (Add to CSS Settings or top of CSS panel) */
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Teko:wght@700&family=Old+Standard+TT:wght@400;700&display=swap');
+
+  :root {
+     --paper-bg: #e0e0e0;
+     /* --paper-bg: #f5edcb; /* Sepia-toned paper */
+     --ink-color: #3a3a3a;
+     /* Darker, slightly muted ink */
+     --border-color: #3a3a3a;
+
+     /* 80s-inspired fonts */
+     --headline-font: 'Teko', sans-serif;
+     /* Bold, blocky sans-serif for impact */
+     --sub-headline-font: 'Old Standard TT', serif;
+     /* Classic serif for articles */
+     --body-font: 'Old Standard TT', serif;
+     --monospace-font: 'IBM Plex Mono', monospace;
+     /* For code or technical ads */
+
+     --gutter: 20px;
+  }
+
+  body {
+     background-color: var(--paper-bg);
+     color: var(--ink-color);
+     font-family: var(--body-font);
+     line-height: 1.4;
+     /* Tighter line height for print */
+     padding: 15px;
+     /* Less padding, more content-dense */
+  }
+
+  .newspaper-container {
+     max-width: 1000px;
+     /* Slightly narrower, typical for print */
+     margin: 0 auto;
+     border: 4px solid var(--border-color);
+     /* Thicker outer border */
+     box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.2);
+     /* Slight offset shadow for retro feel */
+     padding: 10px;
+     background-color: white;
+     /* Ensure content background is white */
+  }
+
+  /* Masthead */
+  .newspaper-container .masthead {
+     display: flex;
+     justify-content: space-between;
+     align-items: flex-end;
+     padding: 10px 0;
+     border-bottom: 3px solid var(--border-color);
+     /* Simple, thick line */
+     margin-bottom: 15px;
+  }
+
+  .newspaper-container .masthead .logo {
+     font-family: var(--headline-font);
+     font-size: 4em;
+     /* Very large, impactful logo */
+     text-transform: uppercase;
+     line-height: 0.9;
+     letter-spacing: -2px;
+     /* Tighter letter spacing */
+  }
+
+  .newspaper-container .masthead .date-issue {
+     font-family: var(--monospace-font);
+     /* Monospace for date */
+     font-size: 0.8em;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+  }
+
+  /* Main Navigation */
+  .newspaper-container .main-nav {
+     display: flex;
+     justify-content: space-around;
+     border-top: 1px solid var(--border-color);
+     border-bottom: 1px solid var(--border-color);
+     padding: 8px 0;
+     margin-bottom: var(--gutter);
+  }
+
+  .newspaper-container .main-nav .main-nav__link {
+     font-family: var(--monospace-font);
+     /* Monospace for nav links */
+     color: var(--ink-color);
+     text-decoration: none;
+     text-transform: uppercase;
+     font-size: 0.9em;
+     padding: 0 5px;
+     border-right: 1px solid #ccc;
+     /* Vertical dividers between nav items */
+  }
+
+  .newspaper-container .main-nav .main-nav__link:last-child {
+     border-right: none;
+  }
+
+  .newspaper-container a {
+     /* General link styling */
+     color: var(--ink-color);
+     text-decoration: underline;
+     /* Standard 80s link look */
+     text-decoration-color: #888;
+  }
+
+  .newspaper-container a:hover {
+     color: #cc0000;
+     /* Red emphasis on hover */
+     text-decoration-color: #cc0000;
+  }
+
+  /* Top Section Grid (Feature + Sidebar) */
+  .newspaper-container .top-section-grid {
+     display: grid;
+     grid-template-columns: 3fr 1fr;
+     /* Feature wider, sidebar narrower */
+     grid-gap: var(--gutter);
+     padding: 0 var(--gutter);
+     padding-bottom: var(--gutter);
+     /* Padding at bottom of this section */
+     border-bottom: 1px solid var(--border-color);
+     /* Divider below this grid */
+  }
+
+  .newspaper-container .top-section-grid .feature-article {
+     grid-column: 1 / span 1;
+     /* Explicit span 1, as the grid defines columns */
+  }
+
+  .newspaper-container .feature-article .headline {
+     font-family: var(--headline-font);
+     font-size: 3em;
+     line-height: 1;
+     text-transform: uppercase;
+     margin-bottom: 10px;
+  }
+
+  .newspaper-container .feature-article .byline {
+     font-family: var(--monospace-font);
+     font-style: normal;
+     /* No italics for 80s */
+     font-size: 0.8em;
+     text-transform: uppercase;
+     border-bottom: 1px dashed #ccc;
+     padding-bottom: 5px;
+     margin-bottom: 15px;
+  }
+
+  .newspaper-container .feature-article .feature-img {
+     width: 100%;
+     height: auto;
+     border: 2px solid var(--border-color);
+     /* Chunky image border */
+     margin-bottom: 15px;
+  }
+
+  .newspaper-container .feature-article .lead-text {
+     font-weight: bold;
+     /* Bold lead paragraph */
+     font-size: 1.1em;
+     margin-bottom: 20px;
+  }
+
+  .newspaper-container .feature-article .tab-section {
+     margin-top: 10px;
+  }
+
+  .newspaper-container .feature-article .tab-section__tabs {
+     display: flex;
+     gap: 10px;
+     border-bottom: 1px solid var(--border-color);
+     padding-bottom: 8px;
+     margin-bottom: 12px;
+  }
+
+  .newspaper-container .feature-article .tab-section__tab {
+     font-family: var(--monospace-font);
+     text-transform: uppercase;
+     font-size: 0.85em;
+     background: transparent;
+     border: 1px solid #ccc;
+     padding: 6px 10px;
+     cursor: pointer;
+  }
+
+  .newspaper-container .feature-article .tab-section__tab.is-active {
+     border-color: var(--border-color);
+     color: #cc0000;
+  }
+
+  .newspaper-container .feature-article .tab-section__panes {
+     display: block;
+  }
+
+  .newspaper-container .feature-article .tab-section__pane {
+     display: none;
+  }
+
+  .newspaper-container .feature-article .tab-section__pane.is-active {
+     display: block;
+  }
+
+  .newspaper-container .feature-article .tab-section__group {
+     margin-bottom: 12px;
+  }
+
+  .newspaper-container .feature-article .tab-section__subtitle {
+     font-family: var(--headline-font);
+     font-size: 1.2em;
+     text-transform: uppercase;
+     border-bottom: 1px solid var(--border-color);
+     margin-bottom: 6px;
+  }
+
+  .newspaper-container .feature-article .tab-section__list {
+     margin: 0 0 8px 18px;
+  }
+
+  .newspaper-container .feature-article .multi-column-text {
+     columns: 2;
+     column-gap: 25px;
+     column-rule: 1px solid #ccc;
+     margin-top: 20px;
+  }
+
+  /* Sidebar */
+  .newspaper-container .sidebar {
+     grid-column: 2 / 3;
+     border-left: 1px solid var(--border-color);
+     padding-left: var(--gutter);
+  }
+
+  .newspaper-container .sidebar h2 {
+     font-family: var(--headline-font);
+     font-size: 1.8em;
+     text-transform: uppercase;
+     margin-bottom: 10px;
+     border-bottom: 1px solid var(--border-color);
+     padding-bottom: 5px;
+  }
+
+  .newspaper-container .sidebar .mini-story {
+     margin-bottom: 15px;
+  }
+
+ .newspaper-container .sidebar .mini-story h4 {
+     font-family: var(--sub-headline-font);
+     font-size: 1.2em;
+     line-height: 1.2;
+     margin-bottom: 5px;
+  }
+ 
+ .newspaper-container .sidebar .mini-story ul {
+     margin-left: 18px;
+     font-size: 0.9em;
+ }
+
+  .newspaper-container .sidebar .ad {
+     font-family: var(--monospace-font);
+     font-size: 0.9em;
+     background-color: #e0e0e0;
+     /* Light gray background for ads */
+     border: 1px dashed var(--border-color);
+     padding: 10px;
+     margin-top: 20px;
+     text-align: center;
+  }
+
+  .newspaper-container .sidebar .ad .ad-small-print {
+     font-size: 0.7em;
+     display: block;
+     margin-top: 5px;
+  }
+
+  /* Bottom Section Grid (Secondary Articles) */
+  .newspaper-container .bottom-section-grid {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     /* 3 equal columns */
+     grid-gap: var(--gutter);
+     padding: var(--gutter);
+     padding-top: var(--gutter);
+  }
+
+  .newspaper-container .bottom-section-grid article {
+     border-right: 1px solid #ccc;
+     padding-right: var(--gutter);
+  }
+
+  .newspaper-container .bottom-section-grid article:last-child {
+     border-right: none;
+  }
+
+  .newspaper-container .bottom-section-grid h3 {
+     font-family: var(--sub-headline-font);
+     font-size: 1.5em;
+     line-height: 1.2;
+     margin-bottom: 10px;
+  }
+
+  .newspaper-container .bottom-section-grid p {
+     font-size: 0.9em;
+  }
+
+  /* Footer */
+  .newspaper-container .footer {
+     border-top: 2px solid var(--border-color);
+     padding: 10px var(--gutter);
+     text-align: center;
+     font-family: var(--monospace-font);
+     font-size: 0.8em;
+     margin-top: var(--gutter);
+  }
